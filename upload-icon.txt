@@ -1,0 +1,1 @@
+This is a placeholder for the upload icon. Please replace this with an actual icon file named 'upload-icon.png' in the same directory.

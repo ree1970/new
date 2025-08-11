@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画像からテキスト抽出</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>画像からテキスト抽出</h1>
+        
+        <div class="upload-area" id="dropZone">
+            <div class="upload-content">
+                <img src="upload-icon.png" alt="アップロード" class="upload-icon">
+                <p>画像をドラッグ＆ドロップ<br>または</p>
+                <label for="fileInput" class="btn">画像を選択</label>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            </div>
+        </div>
+
+        <div class="preview-area">
+            <h2>画像プレビュー</h2>
+            <div class="image-preview" id="imagePreview">
+                <p>画像が表示されます</p>
+            </div>
+            <div class="button-group">
+                <button id="cameraBtn" class="btn">
+                    <span class="icon">📷</span> 撮影
+                </button>
+                <button id="extractBtn" class="btn primary" disabled>
+                    <span class="icon">🔍</span> テキスト抽出
+                </button>
+                <button id="resetBtn" class="btn secondary">
+                    <span class="icon">🔄</span> リセット
+                </button>
+            </div>
+        </div>
+
+        <div class="result-area">
+            <div class="result-header">
+                <h2>抽出されたテキスト</h2>
+                <button id="copyBtn" class="btn small" disabled>
+                    <span class="icon">📋</span> コピー
+                </button>
+                <button id="saveBtn" class="btn small" disabled>
+                    <span class="icon">💾</span> 保存
+                </button>
+            </div>
+            <div class="text-output" id="textOutput" contenteditable="true">
+                <p>ここに抽出されたテキストが表示されます</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cameraModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <video id="video" autoplay playsinline></video>
+            <button id="captureBtn" class="btn primary">撮影</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
